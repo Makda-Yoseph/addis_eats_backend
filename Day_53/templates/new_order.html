@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Create New Order</title>
+  </head>
+  <body>
+    <h2>Place an Order - Addis Eats</h2>
+    <form action="/orders" method="POST">
+      <label>Delivery Area:</label><br />
+      <input
+        type="text"
+        name="area"
+        placeholder="e.g. Bole, Kazanchis, Yeka"
+        required
+      /><br /><br />
+
+      <label>Select Dishes:</label><br />
+      {{if .}} {{range .}}
+      <label>
+        <input type="checkbox" name="items" value="{{.ID}}" />
+        {{.Name}} - {{.PriceSantim}} Santim {{if .IsFasting}}(Fasting){{end}} </label
+      ><br />
+      {{end}} {{else}}
+      <p>
+        No dishes available right now. <a href="/menu/new">Add a dish first</a>.
+      </p>
+      {{end}}
+      <br />
+
+      <label>
+        <input type="checkbox" name="is_paid" value="true" /> Already Paid? </label
+      ><br /><br />
+
+      <button type="submit">Submit Order</button>
+    </form>
+  </body>
+</html>
